@@ -435,11 +435,62 @@ PrefabInstance:
       propertyPath: m_Name
       value: tetrahedron
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0272ecc0737ba574ba887d0a43a79ab6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0272ecc0737ba574ba887d0a43a79ab6, type: 3}
+--- !u!1 &630607336
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 630607338}
+  - component: {fileID: 630607337}
+  m_Layer: 0
+  m_Name: Grid
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &630607337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630607336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4041a93f6f2ce641ade4205562decef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Grid
+  sphere: {fileID: 5242504155470404239, guid: abdd4b138fd7bc247a7f176b61827cfa, type: 3}
+  size: 5
+  spacing: 5
+--- !u!4 &630607338
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630607336}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -541,6 +592,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: dodecahedron
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e80d50c4b792db489b24cfc8d99850e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -597,6 +652,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 96629736eb490eb4b842b9021fdeb47a, type: 3}
       propertyPath: m_Name
       value: decahedron
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 96629736eb490eb4b842b9021fdeb47a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -655,6 +714,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: cube
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 30c424e57062c924e92b5883aa69ae32, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -711,6 +774,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 31cd31f8c388c494f83e5bf66b221370, type: 3}
       propertyPath: m_Name
       value: icosahedron
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 31cd31f8c388c494f83e5bf66b221370, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -769,6 +836,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: octahedron
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 29949ec47186b5849933c1c8bab7c21f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -787,3 +858,4 @@ SceneRoots:
   - {fileID: 2121953221}
   - {fileID: 430106340}
   - {fileID: 957051833}
+  - {fileID: 630607338}
