@@ -23,4 +23,14 @@ public class Grid : MonoBehaviour
                     grid[i, j, k].isStatic = true;
                 }
     }
+
+    public GameObject[,,] GetGrid()
+    {
+        return grid;
+    }
+
+    public int GetSize()
+    {
+        return size;
+    }
 }

@@ -20,39 +20,37 @@ public class AABB : MonoBehaviour
         localExtents = localBounds.extents;
     }
 
-    private void Update()
+    public Bounds GetWorldBounds()
     {
-
-    }
-
-    void OnDrawGizmos()
-    {
-        if (GetComponentInChildren<MeshFilter>() == null) return;
-
-        if (mesh == null) return;
-
-        if (localExtents == Vector3.zero)
-        {
-            Bounds localBounds = mesh.bounds;
-            localCenter = localBounds.center;
-            localExtents = localBounds.extents;
-        }
-
-        // Matriz de transformación actual
         Matrix4x4 localToWorld = transform.localToWorldMatrix;
 
         // Centro en mundo
-        Vector3 worldCenter = localToWorld.MultiplyPoint3x4(localCenter);
+        Vector3 worldCenter =
+            localToWorld.MultiplyPoint3x4(localCenter);
 
-        // Extraemos ejes
-        Vector3 right = new Vector3(localToWorld.m00, localToWorld.m01, localToWorld.m02);
-        Vector3 up = new Vector3(localToWorld.m10, localToWorld.m11, localToWorld.m12);
-        Vector3 forward = new Vector3(localToWorld.m20, localToWorld.m21, localToWorld.m22);
+        // Ejes transformados
+        Vector3 right = localToWorld.GetColumn(0);
+        Vector3 up = localToWorld.GetColumn(1);
+        Vector3 forward = localToWorld.GetColumn(2);
 
-        // Valor absoluto
-        right = new Vector3(Mathf.Abs(right.x), Mathf.Abs(right.y), Mathf.Abs(right.z));
-        up = new Vector3(Mathf.Abs(up.x), Mathf.Abs(up.y), Mathf.Abs(up.z));
-        forward = new Vector3(Mathf.Abs(forward.x), Mathf.Abs(forward.y), Mathf.Abs(forward.z));
+        // Valores absolutos
+        right = new Vector3(
+            Mathf.Abs(right.x),
+            Mathf.Abs(right.y),
+            Mathf.Abs(right.z)
+        );
+
+        up = new Vector3(
+            Mathf.Abs(up.x),
+            Mathf.Abs(up.y),
+            Mathf.Abs(up.z)
+        );
+
+        forward = new Vector3(
+            Mathf.Abs(forward.x),
+            Mathf.Abs(forward.y),
+            Mathf.Abs(forward.z)
+        );
 
         // Extents en mundo
         Vector3 worldExtents =
@@ -60,12 +58,27 @@ public class AABB : MonoBehaviour
             up * localExtents.y +
             forward * localExtents.z;
 
-        // Bounds en mundo
-        Bounds worldBounds = new Bounds(worldCenter, worldExtents * 2f);
+        return new Bounds(worldCenter, worldExtents * 2f);
+    }
 
-        // Dibujar 
+    private void OnDrawGizmos()
+    {
+        MeshFilter mf = GetComponentInChildren<MeshFilter>();
+
+        if (mf == null || mf.sharedMesh == null)
+            return;
+
+        if (mesh == null)
+        {
+            mesh = mf.sharedMesh;
+            localCenter = mesh.bounds.center;
+            localExtents = mesh.bounds.extents;
+        }
+
         Gizmos.color = Color.green;
-
-        Gizmos.DrawWireCube(worldBounds.center, worldBounds.size);
+        Gizmos.DrawWireCube(
+            GetWorldBounds().center,
+            GetWorldBounds().size
+        );
     }
 }
