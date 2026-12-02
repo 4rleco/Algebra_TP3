@@ -11,7 +11,7 @@ public class Grid : MonoBehaviour
 
     private GameObject[,,] grid;
 
-    private void Start()
+    private void Awake()
     {
         grid = new GameObject[(int)size, (int)size, (int)size];
 
